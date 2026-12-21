@@ -74,8 +74,8 @@ export class StdioBridge {
     async forwardResponse(response) {
         if (!response.body)
             return 0;
-        const isEvents = (response.headers.get("content-type") ?? "").includes("text/event-stream");
-        if (!isEvents) {
+        const mediaType = (response.headers.get("content-type") ?? "").split(";", 1)[0].trim().toLowerCase();
+        if (mediaType !== "text/event-stream") {
             const text = await boundedText(response.body);
             if (!text.trim())
                 return 0;

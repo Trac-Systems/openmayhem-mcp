@@ -3,3 +3,4 @@ server.json
 SHA256SUMS
 .mcpbignore
 .git/
+transport.test.mjs
